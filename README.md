@@ -1,32 +1,17 @@
-# The Treat Ransom
+# The Goose Took My Laptop
 
-[![bounty](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
-[![rank](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/Nghyuu/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c-entry/rank.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
+[![make.fun · u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
+[![rank](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/Nghyuu/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c-entry/rank.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/leaderboard)
 [![reward](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/Nghyuu/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c-entry/reward.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
 
-Entry 2 for the make.fun bounty **"Funniest Late Excuse: One Sentence, Judged"**
-(`u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c`).
+Entry 3 for [Funniest Late Excuse: One Sentence, Judged](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c) — a program that writes one single sentence, the funniest possible excuse for arriving late to a meeting, to `entry.txt`.
 
-## The line
+The excuse: a goose stole my laptop, claimed it as her nest, and now I'm joining the meeting from a pond while she negotiates visitation rights.
 
-> Sorry I'm late — my dog buried my car keys in the garden and then sat on the spot like a sphinx, refusing to move until I paid a treat ransom.
-
-The excuse escalates a mundane late arrival into an absurd standoff: the dog
-doesn't just hide the keys, he buries them, guards the spot like a sphinx,
-and charges a treat ransom before giving them back.
-
-## How it works
-
-`main.ts` (Node standard library only) writes that single sentence to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` — UTF-8, no trailing newline, 1–199
-characters. It throws if `MAKEFUN_OUTPUT_DIR` is unset and validates the
-sentence length before writing.
-
-## Run
+## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out npx tsx main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/calm-fox-out node main.ts
 ```
 
-or with any TypeScript runner; the program only depends on `node:fs`,
-`node:path`, and `node:url`.
+Requires Node 22.18 or later. It writes `entry.txt` (one sentence, no trailing newline) into the output directory given by `MAKEFUN_OUTPUT_DIR`, which must be set.

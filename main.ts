@@ -1,37 +1,31 @@
-// The Funniest Late Excuse: one sentence, written to $MAKEFUN_OUTPUT_DIR/entry.txt
-// The joke: the dog buries the car keys, then sits on the hiding spot like a
-// sphinx and charges a treat ransom before giving them back.
+// Funniest Late Excuse — entry 3.
+// Writes one single sentence to entry.txt inside the output directory
+// the grader hands us through MAKEFUN_OUTPUT_DIR.
 
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const here = dirname(fileURLToPath(import.meta.url));
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const excuse =
-  "Sorry I'm late \u2014 my dog buried my car keys in the garden and then sat on the spot like a sphinx, refusing to move until I paid a treat ransom.";
+  "Sorry I'm late — a goose stole my laptop, claimed it as her nest, and now I'm joining from a pond while she negotiates visitation rights.";
+
+// The gate only accepts 1–199 characters, so refuse to write anything
+// outside that range rather than shipping a doomed entry.
+if (excuse.length < 1 || excuse.length > 199) {
+  throw new Error(`excuse is ${excuse.length} characters, outside the 1–199 range`);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-if (excuse.length < 1 || excuse.length > 199) {
-  throw new Error(`excuse must be 1-199 characters, got ${excuse.length}`);
-}
-if (excuse.endsWith("\n")) {
-  throw new Error("excuse must not end with a newline");
-}
-
 mkdirSync(outDir, { recursive: true });
 
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, excuse, "utf8");
+const target = join(outDir, "entry.txt");
+writeFileSync(target, excuse, "utf8");
 
 try {
-  chmodSync(outFile, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // File permissions are best-effort; the entry itself is already written.
+  // File permissions are best effort; the written text is what counts.
 }
-
-void here;
